@@ -8,18 +8,18 @@ set(CMAKE_INSTALL_MESSAGE NEVER)
 # Please update variables for your OS
 if (MSVC)
     # WINDOWS
-    SET(HFS "C:/Program Files/Side Effects Software/Houdini 21.0.631" CACHE PATH "Houdini Installation Folder")
-    SET(RMANTREE "C:/Program Files/Pixar/RenderManProServer-27.1" CACHE PATH "RendermanProServer Installation Folder")
-    SET(RFHTREE "C:/Program Files/Pixar/RenderManForHoudini-27.1" CACHE PATH "RendermanForHoudini Installation Folder")
+    SET(HFS "C:/Program Files/Side Effects Software/Houdini 22.0.466" CACHE PATH "Houdini Installation Folder")
+    SET(RMANTREE "C:/Program Files/Pixar/RenderManProServer-28.1" CACHE PATH "RendermanProServer Installation Folder")
+    SET(RFHTREE "C:/Program Files/Pixar/RenderManForHoudini-28.1" CACHE PATH "RendermanForHoudini Installation Folder")
     # Not necessary match Houdini version
-    SET(RFH_HOUDINI_VERS "21.0.559" CACHE STRING "RendermanForHoudini build")
+    SET(RFH_HOUDINI_VERS "22.0.466" CACHE STRING "RendermanForHoudini build")
 else()
     # LINUX
     SET(HFS "/opt/hfs20.5.445" CACHE PATH "Houdini Installation Folder")
-    SET(RMANTREE "/opt/pixar/RenderManProServer-27.1" CACHE PATH "RendermanProServer Installation Folder")
-    SET(RFHTREE "/opt/pixar/RenderManForHoudini-27.1" CACHE PATH "RendermanForHoudini Installation Folder")
+    SET(RMANTREE "/opt/pixar/RenderManProServer-28.1" CACHE PATH "RendermanProServer Installation Folder")
+    SET(RFHTREE "/opt/pixar/RenderManForHoudini-28.1" CACHE PATH "RendermanForHoudini Installation Folder")
     # Not necessary match Houdini version
-    SET(RFH_HOUDINI_VERS "20.5.684" CACHE STRING "RendermanForHoudini build")
+    SET(RFH_HOUDINI_VERS "22.0.466" CACHE STRING "RendermanForHoudini build")
 endif()
 
 # prevent attempt to build right in the project
@@ -40,7 +40,7 @@ add_subdirectory(osl)
 if (MSVC)
     STRING(CONCAT PYTHONPATH
         "${RMANTREE}/bin\\;"
-        "${RMANTREE}/lib/python${_houdini_python_version}/Lib/site-packages\\;"
+        "${RMANTREE}/lib/python${_houdini_python_version}/Lib/site-packages-rman\\;"
         "${RFHTREE}/${_houdini_python_version}/${RFH_HOUDINI_VERS}/python${_houdini_python_version}libs")
 else()
     STRING(CONCAT PYTHONPATH
